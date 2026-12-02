@@ -42,12 +42,12 @@ function storageKeyForUser(userId: string) {
 function defaultPersistedState(): PersistedState {
   return {
     user: INITIAL_USER,
-    interviewHistory: INITIAL_INTERVIEW_REPORTS,
-    resumeReport: INITIAL_RESUME_REPORT,
+    interviewHistory: [],
+    resumeReport: {} as ResumeReport,
     resumeHistory: [],
-    roadmapPhases: INITIAL_ROADMAP_PHASES,
-    savedResourceIds: ['r1', 'r3', 'r5', 'r7'],
-    notifications: INITIAL_NOTIFICATIONS,
+    roadmapPhases: [],
+    savedResourceIds: [],
+    notifications: [],
     roadmapTitle: '',
   };
 }
@@ -61,13 +61,19 @@ function loadPersistedState(userId?: string): PersistedState {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       return {
         user: parsed.user ?? fallback.user,
-        interviewHistory: parsed.interviewHistory ?? fallback.interviewHistory,
-        resumeReport: parsed.resumeReport ?? fallback.resumeReport,
-        resumeHistory:
-  parsed.resumeHistory ??
-  (parsed.resumeReport ? [parsed.resumeReport] : []),
+        interviewHistory: (parsed.interviewHistory ?? fallback.interviewHistory)
+  .filter((report) => !['pp-100', 'pp-101', 'pp-102', 'pp-103', 'pp-104'].includes(report.id)),
+        resumeReport:
+  parsed.resumeReport?.fileName === 'Alex_Chen_SWE_2026.pdf'
+    ? fallback.resumeReport
+    : parsed.resumeReport ?? fallback.resumeReport,
+resumeHistory: (
+  parsed.resumeHistory ?? (parsed.resumeReport ? [parsed.resumeReport] : [])
+).filter(
+  (report) => report.fileName !== 'Alex_Chen_SWE_2026.pdf'
+),
         roadmapPhases: parsed.roadmapPhases ?? fallback.roadmapPhases,
-        savedResourceIds: parsed.savedResourceIds ?? ['r1', 'r3', 'r5', 'r7'],
+        savedResourceIds: parsed.savedResourceIds ?? [],
         notifications: parsed.notifications ?? fallback.notifications,
         roadmapTitle: parsed.roadmapTitle ?? fallback.roadmapTitle,
       };
@@ -176,7 +182,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [interviewConfig, setInterviewConfig] = useState<InterviewConfig>(DEFAULT_ACTIVE_INTERVIEW.config);
   const [activeInterview, setActiveInterview] = useState<ActiveInterviewSession>(DEFAULT_ACTIVE_INTERVIEW);
   const [interviewHistory, setInterviewHistory] = useState<InterviewReport[]>(initial.interviewHistory);
-  const [selectedReportId, setSelectedReportId] = useState<string>(initial.interviewHistory[0]?.id ?? 'pp-104');
+ const [selectedReportId, setSelectedReportId] = useState<string>(
+  initial.interviewHistory[0]?.id ?? ''
+);
   const [resumeReport, setResumeReportState] = useState<ResumeReport>(initial.resumeReport);
   const [resumeHistory, setResumeHistory] = useState<ResumeReport[]>(initial.resumeHistory);
   const [roadmapPhases, setRoadmapPhases] = useState<RoadmapPhase[]>(initial.roadmapPhases);
@@ -203,7 +211,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setUser(profile);
     setNotifications(saved.notifications);
     setInterviewHistory(saved.interviewHistory);
-    setSelectedReportId(saved.interviewHistory[0]?.id ?? 'pp-104');
+    setSelectedReportId(saved.interviewHistory[0]?.id ?? '');
     setResumeReportState(saved.resumeReport);
     setSelectedResumeReportState(saved.resumeReport);
     setResumeHistory(saved.resumeHistory);
@@ -218,7 +226,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setUser(defaults.user);
     setNotifications(defaults.notifications);
     setInterviewHistory(defaults.interviewHistory);
-    setSelectedReportId(defaults.interviewHistory[0]?.id ?? 'pp-104');
+    setSelectedReportId(defaults.interviewHistory[0]?.id ?? '');
     setResumeReportState(defaults.resumeReport);
     setSelectedResumeReportState(defaults.resumeReport);
     setResumeHistory(defaults.resumeHistory);
@@ -325,7 +333,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     setUser(authUser ? profileForAuthUser(authUser, defaults.user) : defaults.user);
     setNotifications(defaults.notifications);
     setInterviewHistory(defaults.interviewHistory);
-    setSelectedReportId(defaults.interviewHistory[0]?.id ?? 'pp-104');
+    setSelectedReportId(defaults.interviewHistory[0]?.id ?? '');
     setResumeReportState(defaults.resumeReport);
     setResumeHistory(defaults.resumeHistory);
 setSelectedResumeReportState(defaults.resumeReport);

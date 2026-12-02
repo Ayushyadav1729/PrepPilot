@@ -24,10 +24,11 @@ const {
       ? (interviewHistory.reduce((acc, r) => acc + r.overallScore, 0) / totalInterviews).toFixed(1)
       : '0.0';
 
-  const currentPhase =
-    roadmapPhases.find((p) => p.status === 'in_progress') ??
-    roadmapPhases.find((p) => p.status === 'upcoming') ??
-    roadmapPhases[roadmapPhases.length - 1];
+const currentPhase =
+  roadmapPhases.find((p) => p.status === 'in_progress') ??
+  roadmapPhases.find((p) => p.status === 'upcoming') ??
+  roadmapPhases[roadmapPhases.length - 1] ??
+  null;
 
   const upcomingPhases = roadmapPhases.filter((p) => p.status === 'upcoming').slice(0, 2);
 
@@ -42,7 +43,7 @@ const {
           <div>
             <h1 className="font-headline text-headline-lg text-on-surface">Welcome back, {firstName}</h1>
             <p className="font-body text-body-md text-on-surface-muted">
-              Your career preparation is progressing. Let&apos;s keep moving.
+              Track your interview preparation, resume score, and career progress.
             </p>
           </div>
           <div className="flex items-center gap-gutter-sm">
@@ -66,7 +67,9 @@ const {
             </header>
             <div className="flex items-baseline justify-between gap-gutter-sm">
               <p className="font-headline text-headline-lg text-on-surface-card tabular-nums">{totalInterviews}</p>
-              <span className="font-mono text-mono-sm text-success">+3 this week</span>
+              <span className="font-mono text-mono-sm text-on-surface-muted">
+  {totalInterviews === 0 ? 'No activity yet' : 'Total history'}
+</span>
             </div>
           </article>
 
@@ -77,7 +80,9 @@ const {
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-headline text-headline-lg text-on-surface-card tabular-nums">{avgScore}%</p>
-              <span className="font-mono text-mono-sm text-success">+4.2%</span>
+              <span className="font-mono text-mono-sm text-on-surface-muted">
+  {totalInterviews === 0 ? 'No scores yet' : 'Based on history'}
+</span>
             </div>
           </article>
 
@@ -88,10 +93,12 @@ const {
             </header>
             <div className="flex items-center justify-between gap-gutter-sm">
               <p className="font-headline text-headline-lg text-on-surface-card tabular-nums">
-                {resumeReport.atsScore} / 100
+                {resumeReport?.atsScore ?? 0} / 100
               </p>
               <span className="font-mono text-mono-sm text-on-surface-muted truncate max-w-[100px]">
-                {resumeReport.targetRole.split(' ').slice(0, 2).join(' ')}
+                {resumeReport?.targetRole
+  ? resumeReport.targetRole.split(' ').slice(0, 2).join(' ')
+  : 'No resume analyzed yet'}
               </span>
             </div>
           </article>
@@ -99,12 +106,12 @@ const {
           <article className="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
             <header className="flex items-center justify-between gap-gutter-sm">
               <h2 className="font-body text-body-sm text-on-surface-muted">Roadmap Progress</h2>
-              <span className="font-mono text-mono-sm text-primary uppercase">{currentPhase.number}</span>
+              <span className="font-mono text-mono-sm text-primary uppercase">{currentPhase?.number ?? 'NO ROADMAP'}</span>
             </header>
             <div className="flex flex-col gap-gutter-xs">
-              <p className="font-headline text-headline-lg text-on-surface-card tabular-nums">{overallRoadmapPct}%</p>
+              <p className="font-headline text-headline-lg text-on-surface-card tabular-nums">{roadmapPhases.length > 0 ? `${overallRoadmapPct}%` : '0%'}</p>
               <div className="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
-                <div className="h-full bg-primary rounded-full transition-all duration-200" style={{ width: `${overallRoadmapPct}%` }} />
+                <div className="h-full bg-primary rounded-full transition-all duration-200" style={{ width: `${roadmapPhases.length > 0 ? `${overallRoadmapPct}%` : '0%'}` }} />
               </div>
             </div>
           </article>
@@ -113,79 +120,108 @@ const {
         {/* Main Grid: Roadmap Progress + Weekly Activity Chart */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
           {/* Current Career Roadmap Progress */}
-          <section className="lg:col-span-12 bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-md">
-              <div className="flex items-start justify-between gap-gutter-sm">
-                <div>
-                  <span className="font-mono text-mono-sm text-secondary">ACTIVE ROADMAP</span>
-                  <h2 className="font-headline text-headline-md text-on-surface">{roadmapTitle || 'No active roadmap'}</h2>
-                </div>
+          
+{/* Current Career Roadmap Progress */}
+<section className="lg:col-span-12 bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+  {roadmapPhases.length === 0 ? (
+    <div className="py-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+      <span className="material-symbols-outlined text-headline-lg text-on-surface-muted">
+        map
+      </span>
+      <h2 className="font-headline text-headline-md text-on-surface">
+        No Active Roadmap
+      </h2>
+      <p className="font-body text-body-sm text-on-surface-muted">
+        Generate your career roadmap to start tracking your learning progress.
+      </p>
+      <button
+        type="button"
+        onClick={() => navigate('career-roadmap')}
+        className="mt-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90"
+      >
+        Generate Roadmap
+      </button>
+    </div>
+  ) : (
+    <>
+      <div className="flex items-start justify-between gap-gutter-sm">
+        <div>
+          <span className="font-mono text-mono-sm text-secondary">
+            ACTIVE ROADMAP
+          </span>
+          <h2 className="font-headline text-headline-md text-on-surface">
+            {roadmapTitle || 'Career Roadmap'}
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate('career-roadmap')}
+          className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90"
+        >
+          Continue Learning →
+        </button>
+      </div>
+
+      {currentPhase && (
+        <div className="bg-surface-secondary border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
+            <span className="font-headline text-title-md text-on-surface">
+              {currentPhase.number} — {currentPhase.title}
+            </span>
+            <span className="font-mono text-mono-sm text-on-surface-muted">
+              {currentPhase.status === 'completed'
+                ? 'Completed · 100%'
+                : currentPhase.status === 'in_progress'
+                  ? `In Progress · ${currentPhase.progressPct}%`
+                  : 'Upcoming · 0%'}
+            </span>
+          </div>
+
+          <p className="font-body text-body-sm text-on-surface-muted">
+            Next milestone: {currentPhase.projectDescription}
+          </p>
+
+          <div className="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+            <div
+              className="h-full bg-primary rounded-full transition-all duration-200"
+              style={{ width: `${currentPhase.progressPct}%` }}
+            />
+          </div>
+        </div>
+      )}
+
+      {upcomingPhases.length > 0 && (
+        <div className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
+          <h3 className="font-label text-label-md text-on-surface-muted">
+            Upcoming Learning Milestones
+          </h3>
+          <ul className="flex flex-col gap-gutter-sm">
+            {upcomingPhases.map((p) => (
+              <li key={p.id} className="flex items-center justify-between gap-gutter-sm">
                 <button
                   type="button"
                   onClick={() => navigate('career-roadmap')}
-                  className="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 whitespace-nowrap shrink-0"
+                  className="flex items-center gap-gutter-sm text-left hover:text-primary"
                 >
-                  <span>Continue Learning</span>
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  <span className="material-symbols-outlined text-secondary">
+                    radio_button_unchecked
+                  </span>
+                  <span className="font-body text-body-md text-on-surface">
+                    {p.topics.slice(0, 2).map((topic) => topic.title).join(' & ')}
+                  </span>
                 </button>
-              </div>
+                <span className="font-mono text-mono-sm text-on-surface-muted shrink-0">
+                  {p.number} · {p.duration}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  )}
+</section>
 
-              <div className="bg-surface-secondary border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
-                <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
-                  <span className="font-headline text-title-md text-on-surface">
-                    {currentPhase.number} — {currentPhase.title}
-                  </span>
-                  <span className="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums">
-                    {currentPhase.status === 'completed'
-                      ? 'Completed · 100%'
-                      : currentPhase.status === 'in_progress'
-                        ? `In Progress · ${currentPhase.progressPct}%`
-                        : 'Upcoming · 0%'}
-                  </span>
-                </div>
-                <p className="font-body text-body-sm text-on-surface-muted">
-                  Next milestone: {currentPhase.projectDescription}
-                </p>
-                <div className="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
-                  <div
-                    className="h-full bg-primary rounded-full transition-all duration-200"
-                    style={{ width: `${currentPhase.progressPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
-              <h3 className="font-label text-label-md text-on-surface-muted">Upcoming Learning Milestones</h3>
-              <ul className="flex flex-col gap-gutter-sm">
-                {upcomingPhases.length > 0 ? (
-                  upcomingPhases.map((p) => (
-                    <li key={p.id} className="flex items-center justify-between gap-gutter-sm">
-                      <button
-                        type="button"
-                        onClick={() => navigate('career-roadmap')}
-                        className="flex items-center gap-gutter-sm text-left hover:text-primary transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">
-                          radio_button_unchecked
-                        </span>
-                        <span className="font-body text-body-md text-on-surface">
-  {p.topics.slice(0, 2).map((topic) => topic.title).join(' & ')}
-</span>
-                      </button>
-                      <span className="font-mono text-mono-sm text-on-surface-muted tabular-nums shrink-0">
-                        {p.number} · {p.duration}
-                      </span>
-                    </li>
-                  ))
-                ) : (
-                  <li className="font-body text-body-sm text-success">
-                    All roadmap phases are in progress or completed!
-                  </li>
-                )}
-              </ul>
-            </div>
-          </section>
 
           
         </div>
@@ -225,7 +261,7 @@ const {
               <h3 className="font-headline text-title-md text-on-surface-card">Career Roadmap</h3>
               <span className="material-symbols-outlined text-on-surface-muted" aria-hidden="true">arrow_forward</span>
             </header>
-            <p className="font-body text-body-sm text-on-surface-muted">Inspect Phases 01–07 and project milestones.</p>
+            <p className="font-body text-body-sm text-on-surface-muted">Generate and track your personalized career roadmap.</p>
           </button>
 
           <button
