@@ -1,0 +1,6 @@
+{
+  "name": "PrepPilot AI",
+  "description": "AI-powered career engineering platform for CS students and software engineers with mock interviews, ATS resume analysis, career roadmaps, and a preparation hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

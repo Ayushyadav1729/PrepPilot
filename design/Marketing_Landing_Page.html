@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepPilot AI — Prepare Smarter. Perform Better. Get Hired.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4341f0996db295f5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F19',
+        'on-surface': '#F8FAFC',
+        'surface-secondary': '#111827',
+        'on-surface-secondary': '#F8FAFC',
+        'surface-card': '#151D2D',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1B2638',
+        'on-surface-elevated': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#263449',
+        'primary': '#A3E635',
+        'on-primary': '#0B0F19',
+        'primary-container': '#213600',
+        'on-primary-container': '#D4FF93',
+        'secondary': '#38BDF8',
+        'on-secondary': '#0B0F19',
+        'secondary-container': '#00354A',
+        'on-secondary-container': '#C4E7FF',
+        'success': '#22C55E',
+        'on-success': '#0B0F19',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0F19',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#0B0F19',
+        'error-container': '#410004',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-20 bg-surface-secondary border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151D2D" stroke="#263449"></rect>
+            <path d="M9 22V10H15.5C17.433 10 19 11.567 19 13.5C19 15.433 17.433 17 15.5 17H12V22H9Z" fill="#A3E635"></path>
+            <path d="M17 22L23 16L17 10V13.5L19.5 16L17 18.5V22Z" fill="#38BDF8"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface">PrepPilot AI</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+          <a href="#modules" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Modules</a>
+          <a href="#workflow" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Workflow</a>
+          <a href="#architecture" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Evaluation Engine</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../authentication/Authentication.html" class="px-gutter-md py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-label-lg hover:bg-surface-card transition-colors duration-state-change">
+            Sign In
+          </a>
+          <a href="../student-dashboard/StudentDashboard.html" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            Open Workspace
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+            <span>AI-Powered Career Engineering</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Prepare Smarter. Perform Better. Get Hired.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            A unified workspace for Computer Science students and software engineers to run AI mock interviews, audit resumes against ATS criteria, and follow structured technical roadmaps.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../ai-interview-setup/InterviewSetup.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span>Start Mock Interview</span>
+            </a>
+            <a href="../resume-upload/ResumeUpload.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-label-lg hover:bg-surface-card transition-colors duration-state-change">
+              <span>Analyze Resume</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline">
+            <div>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums">6-Axis</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Interview Scoring</p>
+            </div>
+            <div>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums">ATS + Role</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Resume Keyword Audit</p>
+            </div>
+            <div>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums">7-Phase</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Technical Roadmaps</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Workspace Preview -->
+        <div class="lg:col-span-6 bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-outline">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">terminal</span>
+              <span class="font-mono text-mono-sm text-on-surface">Session #104 — Backend Engineering</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">AI Evaluation Ready</span>
+          </div>
+
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-on-surface-muted">Question 03 / 05 — Distributed Systems</span>
+            <p class="font-body text-body-md text-on-surface">
+              How would you design an idempotent payment webhook processor that handles out-of-order delivery and transient database failures?
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-muted">Overall Score</p>
+              <p class="font-headline text-headline-md text-primary tabular-nums">88 / 100</p>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-muted">Technical Depth</p>
+              <p class="font-headline text-headline-md text-secondary tabular-nums">91%</p>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded p-gutter-md col-span-2 sm:col-span-1">
+              <p class="font-body text-body-sm text-on-surface-muted">ATS Readiness</p>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">82%</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-secondary border border-outline rounded p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-success text-title-md shrink-0" aria-hidden="true">check_circle</span>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Strong use of idempotency keys and exponential backoff. Next step: quantify database lock contention under peak webhook bursts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Modules Section -->
+      <section id="modules" class="border-t border-outline bg-surface-secondary">
+        <div class="max-w-7xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm text-secondary">PLATFORM MODULES</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Four interconnected preparation engines</h2>
+            <p class="font-body text-body-md text-on-surface-muted">
+              Every module shares your target role context so interview feedback, resume keyword gaps, and roadmap milestones stay aligned.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <article class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">mic</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">MODULE 01</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">AI Mock Interview</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Configure technical, HR, or behavioral sessions by difficulty and experience level. Receive structured 6-axis scoring and question-by-question critique.
+              </p>
+            </article>
+
+            <article class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">description</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">MODULE 02</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Resume Analyzer</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Upload PDF resumes to audit ATS compatibility, detect missing role-specific keywords, and inspect bullet-level impact and formatting feedback.
+              </p>
+            </article>
+
+            <article class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">route</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">MODULE 03</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Career Roadmap</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Follow a phase-by-phase engineering curriculum with estimated durations, required skills, and hands-on capstone project milestones.
+              </p>
+            </article>
+
+            <article class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">menu_book</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted">MODULE 04</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Preparation Hub</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Discover curated documentation, system design guides, DSA references, and technical videos mapped directly to your active roadmap phase.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow Section -->
+      <section id="workflow" class="max-w-7xl mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <span class="font-mono text-mono-sm text-primary">STRUCTURED WORKFLOW</span>
+          <h2 class="font-headline text-headline-lg text-on-surface">From skill gap detection to interview readiness</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary">Step 1 — Audit</span>
+            <h3 class="font-headline text-title-md text-on-surface">Benchmark your resume</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Run an ATS compatibility scan against your target engineering role to surface missing skills and weak project descriptions.
+            </p>
+          </div>
+          <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary">Step 2 — Practice</span>
+            <h3 class="font-headline text-title-md text-on-surface">Simulate technical interviews</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Answer timed, role-calibrated questions in a distraction-free workspace and review detailed AI evaluation reports.
+            </p>
+          </div>
+          <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary">Step 3 — Close Gaps</span>
+            <h3 class="font-headline text-title-md text-on-surface">Execute your roadmap</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Track progress through 7 structured engineering phases and bookmark targeted resources from the Preparation Hub.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="architecture" class="border-t border-outline bg-surface-secondary">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151D2D" stroke="#263449"></rect>
+            <path d="M9 22V10H15.5C17.433 10 19 11.567 19 13.5C19 15.433 17.433 17 15.5 17H12V22H9Z" fill="#A3E635"></path>
+            <path d="M17 22L23 16L17 10V13.5L19.5 16L17 18.5V22Z" fill="#38BDF8"></path>
+          </svg>
+          <span class="font-body text-body-sm text-on-surface-muted">PrepPilot AI — Computer Science Engineering Career Platform</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../student-dashboard/StudentDashboard.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Dashboard</a>
+          <a href="../career-roadmap/CareerRoadmap.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Roadmap</a>
+          <a href="../authentication/Authentication.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Sign In</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

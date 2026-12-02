@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparation Hub — PrepPilot AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4341f0996db295f5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F19',
+        'on-surface': '#F8FAFC',
+        'surface-secondary': '#111827',
+        'on-surface-secondary': '#F8FAFC',
+        'surface-card': '#151D2D',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1B2638',
+        'on-surface-elevated': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#263449',
+        'primary': '#A3E635',
+        'on-primary': '#0B0F19',
+        'primary-container': '#213600',
+        'on-primary-container': '#D4FF93',
+        'secondary': '#38BDF8',
+        'on-secondary': '#0B0F19',
+        'secondary-container': '#00354A',
+        'on-secondary-container': '#C4E7FF',
+        'success': '#22C55E',
+        'on-success': '#0B0F19',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0F19',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#0B0F19',
+        'error-container': '#410004',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex bg-surface text-on-surface">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col w-60 shrink-0 bg-surface-secondary border-r border-outline min-h-screen sticky top-0">
+      <div class="px-gutter-md py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm">
+        <a href="../marketing-landing/MarketingLanding.html" class="flex items-center gap-gutter-sm min-w-0">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151D2D" stroke="#263449"></rect>
+            <path d="M9 22V10H15.5C17.433 10 19 11.567 19 13.5C19 15.433 17.433 17 15.5 17H12V22H9Z" fill="#A3E635"></path>
+            <path d="M17 22L23 16L17 10V13.5L19.5 16L17 18.5V22Z" fill="#38BDF8"></path>
+          </svg>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-surface leading-tight">PrepPilot AI</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">CS Workspace</span>
+          </div>
+        </a>
+        <button type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">dock_to_left</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg overflow-y-auto" aria-label="Workspace Navigation">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Main</span>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../ai-interview-setup/InterviewSetup.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            <span>AI Mock Interview</span>
+          </a>
+          <a href="../resume-upload/ResumeUpload.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>Resume Analyzer</span>
+          </a>
+          <a href="../career-roadmap/CareerRoadmap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+            <span>Career Roadmap</span>
+          </a>
+          <a href="../preparation-hub/PreparationHub.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-surface-elevated text-primary font-label text-label-md border border-outline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Preparation Hub</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Activity</span>
+          <a href="../interview-history/InterviewHistory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Interview History</span>
+          </a>
+          <a href="#saved" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+            <span>Saved Resources</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs mt-auto pt-gutter-md border-t border-outline">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Account</span>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface-secondary border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted">
+            <span>PrepPilot AI</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span class="text-on-surface">Preparation Hub</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center relative">
+            <span class="material-symbols-outlined absolute left-gutter-sm text-on-surface-muted text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search modules, topics..." aria-label="Search workspace" class="w-56 lg:w-64 rounded bg-surface border border-outline pl-9 pr-gutter-sm py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative w-9 h-9 rounded bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">3</span>
+            </span>
+          </button>
+          <button type="button" aria-label="Alex Chen profile menu" class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-1 rounded bg-surface-card border border-outline hover:bg-surface-elevated transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm flex items-center justify-center">AC</span>
+            <span class="hidden md:inline font-label text-label-md text-on-surface">Alex Chen</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Preparation Hub</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Curated documentation, guides, and technical videos mapped to your roadmap.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#saved" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-card border border-outline font-label text-label-md text-on-surface hover:bg-surface-elevated">
+              <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">bookmark</span>
+              <span>Saved (4)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Search & Category Filters -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="relative max-w-xl">
+            <span class="material-symbols-outlined absolute left-gutter-md top-1/2 -translate-y-1/2 text-on-surface-muted text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search resources by title, topic, or format..." aria-label="Search preparation resources" class="w-full rounded bg-surface-secondary border border-outline pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Resource Categories">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">All</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Programming Languages</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Frontend Development</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Backend Development</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Databases</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Data Structures &amp; Algorithms</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">CS Fundamentals</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md">Interview Preparation</button>
+          </div>
+        </section>
+
+        <!-- Resource Cards Grid -->
+        <section aria-label="Recommended Resources" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Databases</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">DOCUMENTATION</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">PostgreSQL Indexing &amp; EXPLAIN</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Understand B-Tree composite index ordering, partial indexes, and reading query execution plans.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">35 min read</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-primary hover:opacity-80"><span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Backend Development</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">PDF</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">Idempotent Webhook APIs</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Reference guide covering idempotency keys, exponential backoff, and transactional outbox queues.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">20 min read</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined text-title-md">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">DSA</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">WEBSITE</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">Sliding Window &amp; Two Pointers</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Interactive visual walkthroughs for fixed and variable-length subarray optimization problems.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">45 min</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-primary hover:opacity-80"><span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Interview Prep</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">YOUTUBE</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">Distributed Rate Limiter Deep Dive</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Token bucket vs sliding window log in Redis with Lua atomic scripts and memory analysis.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">28 min video</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined text-title-md">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">Frontend Development</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">DOCUMENTATION</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">React Rendering &amp; Reconciliation</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                When to colocate state, avoid unnecessary memoization, and profile commit phases.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">25 min read</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined text-title-md">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">CS Fundamentals</span>
+                <span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-surface-elevated text-on-surface-muted border border-outline" data-design-text-token="mono-sm">PDF</span>
+              </header>
+              <h2 class="font-headline text-title-md text-on-surface-card" data-design-text-token="title-md">OS Concurrency &amp; Deadlocks</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Mutexes, semaphores, condition variables, and Coffman deadlock prevention strategies.
+              </p>
+            </div>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">40 min read</span>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" aria-label="Bookmark resource" class="text-on-surface-muted hover:text-primary"><span class="material-symbols-outlined text-title-md">bookmark</span></button>
+                <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">
+                  Open <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

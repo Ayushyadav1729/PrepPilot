@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Interview Workspace — PrepPilot AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4341f0996db295f5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F19',
+        'on-surface': '#F8FAFC',
+        'surface-secondary': '#111827',
+        'on-surface-secondary': '#F8FAFC',
+        'surface-card': '#151D2D',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1B2638',
+        'on-surface-elevated': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#263449',
+        'primary': '#A3E635',
+        'on-primary': '#0B0F19',
+        'primary-container': '#213600',
+        'on-primary-container': '#D4FF93',
+        'secondary': '#38BDF8',
+        'on-secondary': '#0B0F19',
+        'secondary-container': '#00354A',
+        'on-secondary-container': '#C4E7FF',
+        'success': '#22C55E',
+        'on-success': '#0B0F19',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0F19',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#0B0F19',
+        'error-container': '#410004',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-surface text-on-surface">
+    <!-- Focused Task-Flow Header -->
+    <header class="sticky top-0 z-20 bg-surface-secondary border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../ai-interview-setup/InterviewSetup.html" class="inline-flex items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Exit Setup</span>
+        </a>
+        <div class="h-4 w-px bg-outline hidden sm:block"></div>
+        <div class="hidden sm:flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-on-surface">Full Stack Software Engineer</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">Technical · Intermediate</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
+          <span>AI Interviewer Active</span>
+        </span>
+        <button type="button" onclick="document.getElementById(&#39;end-modal&#39;).classList.remove(&#39;hidden&#39;)" class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container border border-error font-label text-label-md hover:opacity-90">
+          End Interview
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Panel Focused Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left Panel: Interview Info & Question Progress -->
+      <aside class="lg:col-span-3 bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-on-surface">Question Progress</h2>
+          <span class="font-mono text-mono-sm text-primary tabular-nums">3 / 5</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-xs">
+          <li class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-secondary border border-outline">
+            <span class="font-mono text-mono-sm text-on-surface">Q1 · REST vs GraphQL</span>
+            <span class="material-symbols-outlined text-success text-body-md" aria-hidden="true">check_circle</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-secondary border border-outline">
+            <span class="font-mono text-mono-sm text-on-surface">Q2 · React Re-renders</span>
+            <span class="material-symbols-outlined text-success text-body-md" aria-hidden="true">check_circle</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-elevated border border-primary">
+            <span class="font-mono text-mono-sm text-primary">Q3 · Webhook Idempotency</span>
+            <span class="font-mono text-mono-sm text-primary">Active</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-secondary border border-outline">
+            <span class="font-mono text-mono-sm text-on-surface-muted">Q4 · SQL Indexing</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">Pending</span>
+          </li>
+          <li class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-surface-secondary border border-outline">
+            <span class="font-mono text-mono-sm text-on-surface-muted">Q5 · Rate Limiting</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">Pending</span>
+          </li>
+        </ol>
+
+        <div class="pt-gutter-sm border-t border-outline flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-on-surface-muted">Session Tips</span>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Structure your answer around trade-offs, failure modes, and data consistency guarantees.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Main Panel: Current Question & Answer Editor -->
+      <section class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <article class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-secondary">QUESTION 03 OF 05 · DISTRIBUTED SYSTEMS</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">Weight: 20%</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface">
+            How would you design an idempotent payment webhook processor that handles out-of-order delivery and transient database failures?
+          </h1>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Explain your schema design, deduplication strategy, and retry semantics.
+          </p>
+        </article>
+
+        <div class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <label for="answer-editor" class="font-label text-label-md text-on-surface">Your Response</label>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">142 words · Auto-saved</span>
+          </div>
+          <textarea id="answer-editor" rows="12" class="w-full rounded bg-surface-secondary border border-outline p-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary leading-relaxed" placeholder="Write your technical response here...">To ensure idempotency, I would store an `idempotency_key` (or provider `event_id`) with a UNIQUE constraint in a `webhook_events` table. When a webhook arrives, we open a database transaction and attempt to insert the event ID first.
+
+If a unique violation occurs, we return HTTP 200 immediately without re-executing side effects. For out-of-order events (e.g., `payment.succeeded` arriving before `payment.created`), we store a monotonic `event_timestamp` or state version on the order record and only apply transitions when `incoming_version &gt; current_version`.
+
+For transient database failures, we return HTTP 500 so the sender retries with exponential backoff, or enqueue the verified payload into a dead-letter-backed worker queue.</textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-elevated border border-outline font-label text-label-md text-on-surface hover:bg-surface-secondary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-elevated border border-outline font-label text-label-md text-on-surface hover:bg-surface-secondary">
+                <span>Next</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <a href="../interview-evaluation/InterviewEvaluationReport.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              <span>Submit Answer</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Timer & Session Information -->
+      <aside class="lg:col-span-3 bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <div class="bg-surface-secondary border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-on-surface-muted">Elapsed Time</span>
+          <p class="font-mono text-headline-lg text-primary tabular-nums">12:48</p>
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Target: 25:00 total</span>
+        </div>
+
+        <dl class="flex flex-col gap-gutter-sm divide-y divide-outline">
+          <div class="flex items-center justify-between pt-gutter-xs">
+            <dt class="font-body text-body-sm text-on-surface-muted">Session ID</dt>
+            <dd class="font-mono text-mono-sm text-on-surface">#PP-104</dd>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm">
+            <dt class="font-body text-body-sm text-on-surface-muted">Mode</dt>
+            <dd class="font-mono text-mono-sm text-secondary">Written Technical</dd>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm">
+            <dt class="font-body text-body-sm text-on-surface-muted">Submitted</dt>
+            <dd class="font-mono text-mono-sm text-on-surface tabular-nums">2 of 5</dd>
+          </div>
+        </dl>
+
+        <div class="bg-surface-secondary border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-secondary">AI Rubric Focus</span>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Checking for transactional atomicity, retry idempotency, and state-ordering edge cases.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- End Interview Confirmation Dialog -->
+    <div id="end-modal" class="hidden fixed inset-0 z-50 bg-surface/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="end-modal-title">
+      <div class="bg-surface-card border border-outline rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="end-modal-title" class="font-headline text-headline-sm text-on-surface">End Interview Session?</h2>
+        <p class="font-body text-body-md text-on-surface-muted">
+          You have answered 2 of 5 questions. Ending now will generate an evaluation report based on your submitted responses.
+        </p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;end-modal&#39;).classList.add(&#39;hidden&#39;)" class="px-gutter-md py-gutter-sm rounded bg-surface-elevated border border-outline font-label text-label-md text-on-surface">
+            Continue Session
+          </button>
+          <a href="../interview-evaluation/InterviewEvaluationReport.html" class="px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container border border-error font-label text-label-md">
+            End &amp; Evaluate
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

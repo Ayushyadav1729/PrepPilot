@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Evaluation Report — PrepPilot AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4341f0996db295f5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0F19',
+        'on-surface': '#F8FAFC',
+        'surface-secondary': '#111827',
+        'on-surface-secondary': '#F8FAFC',
+        'surface-card': '#151D2D',
+        'on-surface-card': '#F8FAFC',
+        'surface-elevated': '#1B2638',
+        'on-surface-elevated': '#F8FAFC',
+        'on-surface-muted': '#94A3B8',
+        'outline': '#263449',
+        'primary': '#A3E635',
+        'on-primary': '#0B0F19',
+        'primary-container': '#213600',
+        'on-primary-container': '#D4FF93',
+        'secondary': '#38BDF8',
+        'on-secondary': '#0B0F19',
+        'secondary-container': '#00354A',
+        'on-secondary-container': '#C4E7FF',
+        'success': '#22C55E',
+        'on-success': '#0B0F19',
+        'success-container': '#052E16',
+        'on-success-container': '#BBF7D0',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0F19',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#EF4444',
+        'on-error': '#0B0F19',
+        'error-container': '#410004',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-screen flex bg-surface text-on-surface">
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col w-60 shrink-0 bg-surface-secondary border-r border-outline min-h-screen sticky top-0">
+      <div class="px-gutter-md py-gutter-md border-b border-outline flex items-center justify-between gap-gutter-sm">
+        <a href="../marketing-landing/MarketingLanding.html" class="flex items-center gap-gutter-sm min-w-0">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" class="shrink-0" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#151D2D" stroke="#263449"></rect>
+            <path d="M9 22V10H15.5C17.433 10 19 11.567 19 13.5C19 15.433 17.433 17 15.5 17H12V22H9Z" fill="#A3E635"></path>
+            <path d="M17 22L23 16L17 10V13.5L19.5 16L17 18.5V22Z" fill="#38BDF8"></path>
+          </svg>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-surface leading-tight">PrepPilot AI</span>
+            <span class="font-mono text-mono-sm text-on-surface-muted">CS Workspace</span>
+          </div>
+        </a>
+        <button type="button" aria-label="Collapse sidebar" class="w-7 h-7 rounded flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">dock_to_left</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg overflow-y-auto" aria-label="Workspace Navigation">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Main</span>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../ai-interview-setup/InterviewSetup.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-surface-elevated text-primary font-label text-label-md border border-outline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            <span>AI Mock Interview</span>
+          </a>
+          <a href="../resume-upload/ResumeUpload.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>Resume Analyzer</span>
+          </a>
+          <a href="../career-roadmap/CareerRoadmap.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+            <span>Career Roadmap</span>
+          </a>
+          <a href="../preparation-hub/PreparationHub.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Preparation Hub</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Activity</span>
+          <a href="../interview-history/InterviewHistory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Interview History</span>
+          </a>
+          <a href="../preparation-hub/PreparationHub.html#saved" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark</span>
+            <span>Saved Resources</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs mt-auto pt-gutter-md border-t border-outline">
+          <span class="px-gutter-sm font-mono text-mono-sm text-on-surface-muted">Account</span>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface-secondary border-b border-outline px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" aria-label="Open navigation" class="lg:hidden w-9 h-9 rounded bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted">
+            <span>PrepPilot AI</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span>AI Mock Interview</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+            <span class="text-on-surface">Evaluation Report</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center relative">
+            <span class="material-symbols-outlined absolute left-gutter-sm text-on-surface-muted text-title-md" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search modules, topics..." aria-label="Search workspace" class="w-56 lg:w-64 rounded bg-surface border border-outline pl-9 pr-gutter-sm py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative w-9 h-9 rounded bg-surface-card border border-outline flex items-center justify-center text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">3</span>
+            </span>
+          </button>
+          <button type="button" aria-label="Alex Chen profile menu" class="flex items-center gap-gutter-sm pl-gutter-xs pr-gutter-sm py-1 rounded bg-surface-card border border-outline hover:bg-surface-elevated transition-colors duration-state-change">
+            <span class="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm flex items-center justify-center">AC</span>
+            <span class="hidden md:inline font-label text-label-md text-on-surface">Alex Chen</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <div class="flex items-center gap-gutter-sm mb-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">Session #PP-104</span>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums">Nov 24, 2026 · 22m 18s</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Interview Evaluation Report</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Full Stack Software Engineer · Technical · Intermediate</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../ai-interview-setup/InterviewSetup.html" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              Retake Interview
+            </a>
+          </div>
+        </div>
+
+        <!-- Top Score + 6-Axis Breakdown -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <section class="lg:col-span-4 bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-secondary">OVERALL SCORE</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm">Passed</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <p class="font-display text-display-lg text-primary tabular-nums">88</p>
+              <span class="font-mono text-headline-sm text-on-surface-muted">/ 100</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              Strong architectural reasoning on distributed webhooks and API design. Minor gaps in SQL composite index ordering.
+            </p>
+            <div class="pt-gutter-sm border-t border-outline flex items-center justify-between font-mono text-mono-sm">
+              <span class="text-on-surface-muted">Percentile Rank</span>
+              <span class="text-on-surface tabular-nums">Top 14%</span>
+            </div>
+          </section>
+
+          <section class="lg:col-span-8 bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Competency Breakdown</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Correctness</span>
+                  <span class="font-mono text-primary tabular-nums">92%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:92%"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Relevance</span>
+                  <span class="font-mono text-secondary tabular-nums">90%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:90%"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Clarity</span>
+                  <span class="font-mono text-secondary tabular-nums">86%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:86%"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Communication</span>
+                  <span class="font-mono text-secondary tabular-nums">85%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:85%"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Technical Depth</span>
+                  <span class="font-mono text-primary tabular-nums">89%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-primary rounded-full" style="width:89%"></div></div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="text-on-surface">Problem-Solving</span>
+                  <span class="font-mono text-secondary tabular-nums">84%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:84%"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Strengths, Weaknesses & Personalized Suggestions -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-success">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <h2 class="font-headline text-title-md text-on-surface">Key Strengths</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-muted list-disc pl-gutter-md">
+              <li>Clear explanation of idempotency keys and database unique constraints.</li>
+              <li>Accurate trade-off analysis between REST pagination and GraphQL resolvers.</li>
+              <li>Well-structured breakdown of React reconciliation and memoization hooks.</li>
+            </ul>
+          </section>
+
+          <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-warning">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+              <h2 class="font-headline text-title-md text-on-surface">Areas to Improve</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-muted list-disc pl-gutter-md">
+              <li>Omitted leftmost-prefix rule when explaining composite B-Tree indexes.</li>
+              <li>Did not quantify memory overhead in token-bucket rate limiting.</li>
+              <li>Could state concrete SLA latency targets earlier in system answers.</li>
+            </ul>
+          </section>
+
+          <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              <h2 class="font-headline text-title-md text-on-surface">AI Next Steps</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-muted list-disc pl-gutter-md">
+              <li>Review PostgreSQL composite indexing in <a href="../preparation-hub/PreparationHub.html" class="text-secondary hover:underline">Preparation Hub</a>.</li>
+              <li>Practice 2 distributed rate-limiter problems under a 10-minute timer.</li>
+              <li>Proceed to Phase 05 of your Full Stack Career Roadmap.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Question-Wise Scores -->
+        <section class="bg-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Question-Wise Breakdown</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline">
+                  <th scope="col" class="pb-gutter-sm font-label text-label-md text-on-surface-muted">Question</th>
+                  <th scope="col" class="pb-gutter-sm font-label text-label-md text-on-surface-muted">Topic</th>
+                  <th scope="col" class="pb-gutter-sm font-label text-label-md text-on-surface-muted">AI Feedback Summary</th>
+                  <th scope="col" class="pb-gutter-sm font-label text-label-md text-on-surface-muted text-right">Score</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-gutter-md font-mono text-mono-sm text-on-surface">Q1</td>
+                  <td class="py-gutter-md font-body text-body-md text-on-surface">REST vs GraphQL</td>
+                  <td class="py-gutter-md font-body text-body-sm text-on-surface-muted">Covered N+1 query mitigation with DataLoader clearly.</td>
+                  <td class="py-gutter-md font-mono text-mono-md text-primary text-right tabular-nums">92 / 100</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md font-mono text-mono-sm text-on-surface">Q2</td>
+                  <td class="py-gutter-md font-body text-body-md text-on-surface">React Re-renders</td>
+                  <td class="py-gutter-md font-body text-body-sm text-on-surface-muted">Good distinction between state colocation and useMemo.</td>
+                  <td class="py-gutter-md font-mono text-mono-md text-primary text-right tabular-nums">88 / 100</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md font-mono text-mono-sm text-on-surface">Q3</td>
+                  <td class="py-gutter-md font-body text-body-md text-on-surface">Webhook Idempotency</td>
+                  <td class="py-gutter-md font-body text-body-sm text-on-surface-muted">Strong transactional deduplication and monotonic versioning.</td>
+                  <td class="py-gutter-md font-mono text-mono-md text-primary text-right tabular-nums">94 / 100</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md font-mono text-mono-sm text-on-surface">Q4</td>
+                  <td class="py-gutter-md font-body text-body-md text-on-surface">SQL Indexing</td>
+                  <td class="py-gutter-md font-body text-body-sm text-on-surface-muted">Missed composite index column selectivity order.</td>
+                  <td class="py-gutter-md font-mono text-mono-md text-warning text-right tabular-nums">78 / 100</td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md font-mono text-mono-sm text-on-surface">Q5</td>
+                  <td class="py-gutter-md font-body text-body-md text-on-surface">Rate Limiting</td>
+                  <td class="py-gutter-md font-body text-body-sm text-on-surface-muted">Solid Redis sliding-window design; add memory bounds.</td>
+                  <td class="py-gutter-md font-mono text-mono-md text-on-surface text-right tabular-nums">88 / 100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
