@@ -29,17 +29,17 @@ const scrollToSection = (id: string) => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+    <div className="min-h-screen w-full overflow-x-hidden flex flex-col bg-surface text-on-surface">
       {/* Top Site Navigation */}
       <header className="sticky top-0 z-20 bg-surface-secondary border-b border-outline">
-        <div className="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-gutter-lg py-3 sm:py-gutter-md flex items-center justify-between gap-2 sm:gap-gutter-md min-w-0">
           <button
             type="button"
             onClick={() => navigate('landing')}
-            className="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 sm:gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded whitespace-nowrap shrink-0 min-w-0"
           >
-            <BrandLogo size={32} />
-            <span className="font-headline text-headline-sm text-on-surface">PrepPilot AI</span>
+            <BrandLogo size={28} />
+            <span className="font-headline text-sm sm:text-headline-sm text-on-surface">PrepPilot AI</span>
           </button>
 
           <nav className="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
@@ -66,20 +66,21 @@ const scrollToSection = (id: string) => {
             </button>
           </nav>
 
-          <div className="flex items-center gap-gutter-sm shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-gutter-sm shrink-0">
             <button
               type="button"
               onClick={() => navigate('auth')}
-              className="px-gutter-md py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-label-lg hover:bg-surface-card transition-colors duration-state-change whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-gutter-md py-2 sm:py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-xs sm:text-label-lg hover:bg-surface-card transition-colors duration-state-change whitespace-nowrap shrink-0"
             >
               Sign In
             </button>
             <button
               type="button"
               onClick={() => handleProtectedNavigation('dashboard')}
-              className="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0"
+              className="px-2.5 sm:px-gutter-md py-2 sm:py-gutter-sm rounded bg-primary text-on-primary font-label text-xs sm:text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0"
             >
-              Open Workspace
+              <span className="sm:hidden">Workspace</span>
+              <span className="hidden sm:inline">Open Workspace</span>
             </button>
           </div>
         </div>
@@ -89,21 +90,17 @@ const scrollToSection = (id: string) => {
         {/* Hero Section */}
         <section className="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div className="inline-flex items-center gap-gutter-xs self-start px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">
-              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
-              <span>AI-Powered Career Engineering</span>
-            </div>
             <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
               Prepare Smarter. Perform Better. Get Hired.
             </h1>
             <p className="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
               A unified workspace for Computer Science students and software engineers to run AI mock interviews, audit resumes against ATS criteria, and follow structured technical roadmaps.
             </p>
-            <div className="flex flex-wrap items-center gap-gutter-md">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md">
               <button
                 type="button"
                 onClick={() => handleProtectedNavigation('interview-setup')}
-                className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
                 <span>Start Mock Interview</span>
@@ -111,7 +108,7 @@ const scrollToSection = (id: string) => {
               <button
                 type="button"
                 onClick={() => handleProtectedNavigation('resume-upload')}
-                className="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-label-lg hover:bg-surface-card transition-colors duration-state-change whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface-elevated text-on-surface-elevated border border-outline font-label text-label-lg hover:bg-surface-card transition-colors duration-state-change whitespace-nowrap"
               >
                 <span>Analyze Resume</span>
               </button>

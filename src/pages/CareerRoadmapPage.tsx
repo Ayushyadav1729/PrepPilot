@@ -730,7 +730,7 @@ const currentPhase =
           checked={topic.completed}
           disabled={!savedRoadmapId}
           onChange={() => toggleTopicCompletion(phase.id, topic.id)}
-          className="mt-1 accent-lime-500 cursor-pointer"
+          className="mt-1 accent-primary cursor-pointer"
           aria-label={`Mark ${topic.title} as completed`}
         />
 

@@ -1,37 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-surface: #0B0F19;
-  --color-on-surface: #F8FAFC;
-  --color-surface-secondary: #111827;
-  --color-on-surface-secondary: #F8FAFC;
-  --color-surface-card: #151D2D;
-  --color-on-surface-card: #F8FAFC;
-  --color-surface-elevated: #1B2638;
-  --color-on-surface-elevated: #F8FAFC;
-  --color-on-surface-muted: #94A3B8;
-  --color-outline: #263449;
-  --color-primary: #A3E635;
-  --color-on-primary: #0B0F19;
-  --color-primary-container: #213600;
-  --color-on-primary-container: #D4FF93;
-  --color-secondary: #38BDF8;
-  --color-on-secondary: #0B0F19;
-  --color-secondary-container: #00354A;
-  --color-on-secondary-container: #C4E7FF;
-  --color-success: #22C55E;
-  --color-on-success: #0B0F19;
-  --color-success-container: #052E16;
-  --color-on-success-container: #BBF7D0;
-  --color-warning: #F59E0B;
-  --color-on-warning: #0B0F19;
-  --color-warning-container: #451A03;
-  --color-on-warning-container: #FDE68A;
-  --color-error: #EF4444;
-  --color-on-error: #0B0F19;
-  --color-error-container: #410004;
-  --color-on-error-container: #FFDAD7;
+  /* Core surfaces: warm charcoal palette */
+  --color-surface: #141414;
+  --color-on-surface: #F5F2F0;
+  --color-surface-secondary: #282828;
+  --color-on-surface-secondary: #F5F2F0;
+  --color-surface-card: #282828;
+  --color-on-surface-card: #F5F2F0;
+  --color-surface-elevated: #3F3835;
+  --color-on-surface-elevated: #F5F2F0;
+  --color-on-surface-muted: #B8AAA4;
+  --color-outline: #4E4E4E;
+
+  /* Brand accents */
+  --color-primary: #FF5E00;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #3A2118;
+  --color-on-primary-container: #F3C4AE;
+  --color-secondary: #A1887D;
+  --color-on-secondary: #141414;
+  --color-secondary-container: #342B28;
+  --color-on-secondary-container: #E9DCD6;
+
+  /* Semantic feedback colors remain distinct from the brand palette */
+  --color-success: #65A879;
+  --color-on-success: #141414;
+  --color-success-container: #183324;
+  --color-on-success-container: #C3E8CC;
+  --color-warning: #D99A52;
+  --color-on-warning: #141414;
+  --color-warning-container: #3B2B18;
+  --color-on-warning-container: #F5D7A9;
+  --color-error: #D66B63;
+  --color-on-error: #141414;
+  --color-error-container: #3D211F;
+  --color-on-error-container: #F6C7C2;
 
   /* Border Radius */
   --radius-sm: 4px;
@@ -125,6 +129,28 @@
   --transition-duration-state-change: 120ms;
   --transition-duration-surface-enter: 200ms;
   --transition-duration-surface-exit: 150ms;
+}
+
+/* Global warm-charcoal baseline */
+:root {
+  color-scheme: dark;
+  background: #141414;
+}
+
+html {
+  background: #141414;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background-color: #141414;
+  color: #F5F2F0;
+}
+
+::selection {
+  background: #B55933;
+  color: #FFFFFF;
 }
 
 .material-symbols-outlined {

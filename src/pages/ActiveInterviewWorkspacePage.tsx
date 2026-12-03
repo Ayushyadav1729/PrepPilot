@@ -330,7 +330,6 @@ const stopListening = () => {
 
         <div className="flex items-center gap-gutter-sm shrink-0">
           <span className="hidden md:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">
-            <span className="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
             <span>AI Interviewer Active</span>
           </span>
           <button

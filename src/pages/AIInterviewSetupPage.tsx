@@ -96,10 +96,7 @@ export function AIInterviewSetupPage() {
       <main className="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <div>
-            <div className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm mb-gutter-xs">
-              <span className="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
-              <span>AI Session Configurator</span>
-            </div>
+            
             <h1 className="font-headline text-headline-lg text-on-surface">Configure Mock Interview</h1>
             <p className="font-body text-body-md text-on-surface-muted">
               Tailor question depth, role context, and evaluation criteria before entering the workspace.

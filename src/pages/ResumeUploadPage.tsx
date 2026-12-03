@@ -190,10 +190,6 @@ export function ResumeUploadPage() {
     <WorkspaceShell activeNav="resume-upload" breadcrumbs={[{ label: 'Resume Analyzer' }]}>
       <main className="flex-1 p-gutter-lg lg:p-gutter-xl max-w-5xl w-full mx-auto flex flex-col gap-gutter-lg">
         <div>
-          <div className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm mb-gutter-xs">
-            <span className="material-symbols-outlined text-body-sm" aria-hidden="true">auto_awesome</span>
-            <span>ATS &amp; Engineering Audit</span>
-          </div>
           <h1 className="font-headline text-headline-lg text-on-surface">Upload Your Resume</h1>
           <p className="font-body text-body-md text-on-surface-muted">
             Benchmark your resume against role-specific ATS keywords, formatting rules, and engineering impact metrics.
