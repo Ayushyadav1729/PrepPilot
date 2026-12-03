@@ -200,10 +200,10 @@ const navigateAfterLogin = () => {
       <main className="lg:col-span-7 flex items-center justify-center p-gutter-lg lg:p-gutter-xl">
         <div className="w-full max-w-md bg-surface-card border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
           {!isPasswordRecovery && (
-            <div className="grid grid-cols-3 gap-gutter-xs bg-surface-secondary p-1 rounded border border-outline" role="tablist" aria-label="Authentication Mode">
-              {(['login', 'signup', 'reset'] as AuthMode[]).map((nextMode) => (
+            <div className="grid grid-cols-2 gap-gutter-xs bg-surface-secondary p-1 rounded border border-outline" role="tablist" aria-label="Authentication Mode">
+              {(['login', 'signup'] as AuthMode[]).map((nextMode) => (
                 <button key={nextMode} type="button" role="tab" aria-selected={mode === nextMode} disabled={submitting} onClick={() => { setMode(nextMode); clearMessages(); }} className={mode === nextMode ? 'py-gutter-xs rounded bg-surface-elevated text-on-surface font-label text-label-md border border-outline' : 'py-gutter-xs rounded text-on-surface-muted hover:text-on-surface font-label text-label-md'}>
-                  {nextMode === 'login' ? 'Sign In' : nextMode === 'signup' ? 'Sign Up' : 'Reset'}
+                  {nextMode === 'login' ? 'Sign In' : 'Sign Up' }
                 </button>
               ))}
             </div>
@@ -231,7 +231,7 @@ const navigateAfterLogin = () => {
             </form>
           )}
 
-          {mode === 'reset' && !isPasswordRecovery && (
+          {/* {mode === 'reset' && !isPasswordRecovery && (
             <form onSubmit={handleRecoveryRequest} className="flex flex-col gap-gutter-md">
               <div><h2 className="font-headline text-headline-md text-on-surface">Reset password</h2><p className="font-body text-body-sm text-on-surface-muted">We will send a recovery link to your registered email.</p></div>
               <label className="flex flex-col gap-gutter-xs"><span className="font-label text-label-md text-on-surface">Email</span><input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputClass} disabled={submitting} /></label>
@@ -246,7 +246,7 @@ const navigateAfterLogin = () => {
               <label className="flex flex-col gap-gutter-xs"><span className="font-label text-label-md text-on-surface">Confirm New Password</span><input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className={inputClass} disabled={submitting} /></label>
               <button type="submit" disabled={submitting} className={buttonClass}>{submitting ? 'Updating Password…' : 'Update Password'}</button>
             </form>
-          )}
+          )} */}
         </div>
       </main>
     </div>
