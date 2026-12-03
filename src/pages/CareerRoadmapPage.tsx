@@ -14,6 +14,8 @@ export function CareerRoadmapPage() {
 const {
   navigate,
   roadmapPhases,
+    setRoadmapPhases,
+
   toggleRoadmapPhaseStatus,
   overallRoadmapPct,
   user,
@@ -65,11 +67,17 @@ const activeRoadmap = roadmaps.find(
   (roadmap) => roadmap.isActive
 );
 
-      if (!activeRoadmap) return;
-
+if (!activeRoadmap) {
+  setSavedRoadmapId(null);
+  setGeneratedRoadmap(null);
+  setRoadmapPhases([]);
+  setRoadmapTitle('');
+  return;
+}
 
       setSavedRoadmapId(activeRoadmap.id);
       setRoadmapTitle(activeRoadmap.title);
+      setRoadmapPhases(activeRoadmap.phases);
 
       setGeneratedRoadmap({
         title: activeRoadmap.title,
@@ -140,6 +148,7 @@ const handleGenerateRoadmap = async (e: React.FormEvent<HTMLFormElement>) => {
 // Show the generated roadmap immediately
 setGeneratedRoadmap(data);
 setRoadmapTitle(data.title);
+setRoadmapPhases(data.phases);
 
 setExpandedIds(
   data.phases.length > 0 ? [data.phases[0].id] : []
@@ -227,6 +236,7 @@ const toggleTopicCompletion = async (
   setGeneratedRoadmap((prev) =>
     prev ? { ...prev, phases: updatedPhases } : prev
   );
+  setRoadmapPhases(updatedPhases);
 
   try {
     // Save updated progress to Supabase
@@ -280,6 +290,7 @@ const handlePhaseStatusChange = async (phaseId: string) => {
     ...generatedRoadmap,
     phases: updatedPhases,
   });
+  setRoadmapPhases(updatedPhases);
 
   try {
     await updateRoadmap(savedRoadmapId, updatedPhases);
@@ -292,6 +303,7 @@ const handlePhaseStatusChange = async (phaseId: string) => {
       ...generatedRoadmap,
       phases: previousPhases,
     });
+    setRoadmapPhases(previousPhases);
 
     setGenerationError('Phase status could not be saved. Please try again.');
   }
@@ -317,6 +329,7 @@ const handleSwitchRoadmap = async (roadmapId: string) => {
 
     setSavedRoadmapId(activeRoadmap.id);
     setRoadmapTitle(activeRoadmap.title);
+    setRoadmapPhases(activeRoadmap.phases);
 
     setGeneratedRoadmap({
       title: activeRoadmap.title,
@@ -368,6 +381,7 @@ const handleDeleteRoadmap = async (roadmapId: string) => {
       setGeneratedRoadmap(null);
       setExpandedIds([]);
       setRoadmapTitle('');
+      setRoadmapPhases([]);
     }
   } catch (error) {
     console.error('Failed to delete roadmap:', error);

@@ -152,6 +152,7 @@ interface AppStateContextValue {
 setSelectedResumeReport: (report: ResumeReport) => void;
   setResumeReport: (report: ResumeReport) => void;
   roadmapPhases: RoadmapPhase[];
+  setRoadmapPhases: React.Dispatch<React.SetStateAction<RoadmapPhase[]>>;
   toggleRoadmapPhaseStatus: (phaseId: string) => void;
   overallRoadmapPct: number;
   resources: PreparationResource[];
@@ -444,6 +445,8 @@ setSelectedResumeReportState(defaults.resumeReport);
 setSelectedResumeReport: setSelectedResumeReportState,
     
     roadmapPhases,
+    setRoadmapPhases,
+
     toggleRoadmapPhaseStatus,
     overallRoadmapPct,
     resources: INITIAL_RESOURCES,
