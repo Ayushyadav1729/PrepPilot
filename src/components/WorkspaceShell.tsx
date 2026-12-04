@@ -236,7 +236,7 @@ export function WorkspaceShell({ activeNav, breadcrumbs, children }: WorkspaceSh
     {!sidebarCollapsed && (
       <div className="flex flex-col min-w-0">
         <span className="font-headline text-title-md text-on-surface leading-tight truncate">
-          PrepPilot AI
+          PrepPilot
         </span>
         <span className="font-mono text-mono-sm text-on-surface-muted truncate">
           CS Workspace
@@ -275,7 +275,7 @@ export function WorkspaceShell({ activeNav, breadcrumbs, children }: WorkspaceSh
               >
                 <BrandLogo size={60} />
                 <div className="flex flex-col">
-                  <span className="font-headline text-title-md text-on-surface leading-tight">PrepPilot AI</span>
+                  <span className="font-headline text-title-md text-on-surface leading-tight">PrepPilot</span>
                   <span className="font-mono text-mono-sm text-on-surface-muted">CS Workspace</span>
                 </div>
               </button>
@@ -308,7 +308,7 @@ export function WorkspaceShell({ activeNav, breadcrumbs, children }: WorkspaceSh
             </button>
             <nav aria-label="Breadcrumb" className="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted truncate">
               <button type="button" onClick={() => handleNav('dashboard')} className="hover:text-on-surface whitespace-nowrap">
-                PrepPilot AI
+                PrepPilot
               </button>
               {breadcrumbs.map((crumb, idx) => (
                 <React.Fragment key={`${crumb.label}-${idx}`}>

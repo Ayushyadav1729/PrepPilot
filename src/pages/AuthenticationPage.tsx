@@ -180,7 +180,7 @@ const navigateAfterLogin = () => {
       <aside className="lg:col-span-5 bg-surface-secondary border-b lg:border-b-0 lg:border-r border-outline p-gutter-xl flex flex-col justify-between gap-gutter-xl">
         <button type="button" onClick={() => navigate('landing')} className="flex items-center gap-gutter-sm self-start">
           <BrandLogo size={64} />
-          <span className="font-headline text-headline-sm text-on-surface">PrepPilot AI</span>
+          <span className="font-headline text-headline-sm text-on-surface">PrepPilot</span>
         </button>
 
         <div className="flex flex-col gap-gutter-md max-w-md">

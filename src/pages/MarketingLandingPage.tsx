@@ -39,7 +39,7 @@ const scrollToSection = (id: string) => {
             className="flex items-center gap-2 sm:gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded whitespace-nowrap shrink-0 min-w-0"
           >
             <BrandLogo size={28} />
-            <span className="font-headline text-sm sm:text-headline-sm text-on-surface">PrepPilot AI</span>
+            <span className="font-headline text-sm sm:text-headline-sm text-on-surface">PrepPilot</span>
           </button>
 
           <nav className="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
@@ -284,7 +284,7 @@ const scrollToSection = (id: string) => {
           <div className="flex items-center gap-gutter-sm">
             <BrandLogo size={24} />
             <span className="font-body text-body-sm text-on-surface-muted">
-              PrepPilot AI — Computer Science Engineering Career Platform
+              PrepPilot — Computer Science Engineering Career Platform
             </span>
           </div>
           <div className="flex items-center gap-gutter-lg">
